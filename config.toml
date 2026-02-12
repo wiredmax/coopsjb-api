@@ -1,0 +1,48 @@
+# Configuration coopsjb-api
+# Ce fichier définit la forme de la charge utile (style Hydro-Québec) que l'API retourne.
+
+# Fuseau horaire IANA utilisé pour interpréter les dates et heures
+# extraites des courriels réacheminés. Hydro-Québec diffuse à l'heure de
+# l'Est; la Coop est au Québec, donc à laisser tel quel.
+timezone = "America/Toronto"
+
+# Liste des codes d'« offre » que l'API annoncera sur /pointeshivernales.json
+# sous le champ « offresDisponibles ». Le plugin hydropeak-ha laisse
+# l'utilisateur en choisir une dans son formulaire de configuration.
+offres_disponibles = ["TPC-DPC"]
+
+# Lorsqu'un courriel entrant est analysé, l'événement résultant est stocké
+# sous cette offre par défaut. La Coop SJB utilise le tarif « Flex D »,
+# qu'Hydro nomme TPC-DPC.
+default_offre = "TPC-DPC"
+
+# La charge utile d'Hydro étiquette chaque événement avec un secteur client.
+# « Residentiel » correspond à ce que les capteurs hydropeak-ha attendent
+# pour CPC-D / TPC-DPC.
+default_secteur_client = "Residentiel"
+
+# Plage saisonnière exposée par /pointeshivernales.json.
+# Du 1er octobre au 1er mai de l'année suivante (saison hivernale au sens
+# large — couvre les éventuels événements précoces ou tardifs autour de
+# la fenêtre officielle d'Hydro, qui va du 1er décembre au 31 mars).
+# Hors saison (mai → septembre), on continue d'exposer la saison qui
+# vient de se terminer pour que le plugin Home Assistant ne se retrouve
+# pas avec une liste vide pendant l'été.
+season_start_month = 10
+season_start_day   = 1
+season_end_month   = 5
+season_end_day     = 1
+
+
+# Descriptions exposées par l'endpoint secondaire
+# /api/explore/v2.1/catalog/datasets/evenements-de-pointe-offres-disponibles/records
+# Calque le jeu de données « evenements-de-pointe-offres-disponibles » d'Hydro-Québec.
+
+[[offres_descriptions]]
+offresdisponibles = "TPC-DPC"
+type_clientele = "residentielle"
+description_fr = "Tarif Flex D pour la clientèle au tarif D (Coopérative SJB — groupe test)."
+doc_fr = "https://www.hydroquebec.com/residentiel/espace-clients/tarifs/tarif-flex-d.html"
+doc_eng = "https://www.hydroquebec.com/residential/customer-space/rates/rate-flex-d.html"
+debut = "2025-12-01"
+fin = "2026-03-31"

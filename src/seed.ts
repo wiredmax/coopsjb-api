@@ -22,6 +22,21 @@ const NOTICES: Array<{ id: string; body: string }> = [
     body: `Période de pointe pour le 10 février 2026 :
   *   Matin : 6 h à 10 h`,
   },
+  {
+    id: "seed-2026-03-02",
+    body: `Période de pointe pour le 2 mars 2026 :
+  *   Matin : 6 h à 10 h`,
+  },
+  {
+    id: "seed-2026-03-03",
+    body: `Période de pointe pour le 3 mars 2026 :
+  *   Matin : 6 h à 10 h`,
+  },
+  {
+    id: "seed-2026-03-18",
+    body: `Période de pointe pour le 18 mars 2026 :
+  *   Matin : 6 h à 10 h`,
+  },
 ];
 
 function main() {

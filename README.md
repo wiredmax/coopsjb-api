@@ -1,8 +1,12 @@
 # coopsjb-api
 
+❄️⚡ API pour périodes de pointes de la Coopérative d'électricité de Saint-Jean-Baptiste. https://www.coopsjb.com/
+
+<a href="https://www.coopsjb.com/"><img src="https://www.coopsjb.com/wp-content/uploads/2024/09/logo_header_2024.png" alt="Coopérative d'électricité de Saint-Jean-Baptiste" height="80"></a>
+
 API TypeScript qui reproduit le format des **événements de pointe d'Hydro-Québec** afin d'être consommée comme remplacement *drop-in* par des plugins prévus pour les données ouvertes d'Hydro-Québec — notamment [`Beat-YT/hydropeak-ha`](https://github.com/Beat-YT/hydropeak-ha) pour Home Assistant.
 
-Les événements sont injectés à partir des courriels d'avis envoyés par la **Coopérative d'électricité de Saint-Jean-Baptiste** (`info@coopsjb.com`), réacheminés vers un webhook entrant **Postmark**, analysés en français, puis persistés dans une base **SQLite** locale.
+Les événements sont injectés à partir des courriels d'avis envoyés par la **[Coopérative d'électricité de Saint-Jean-Baptiste](https://www.coopsjb.com/)** (`info@coopsjb.com`), réacheminés vers un webhook entrant **Postmark**, analysés en français, puis persistés dans une base **SQLite** locale.
 
 ---
 
@@ -250,3 +254,13 @@ DB_PATH=./data/test.sqlite npm run seed
 - **TLS requis** pour exposer le webhook publiquement (Postmark refusera HTTP simple).
 - Le parseur cible le format précis des avis SJB. Un coop qui formaterait son courriel différemment nécessiterait une adaptation de `src/parser.ts`.
 - Les événements `duree` ≥ 24 h ne sont pas générés (volontaire — pas dans le périmètre Coop).
+
+---
+
+## Avis
+
+Ce projet a été **développé pour usage personnel** par un membre de la Coopérative d'électricité de Saint-Jean-Baptiste, à des fins de domotique privée. Il n'est ni officiel, ni endossé, ni affilié à la Coop SJB.
+
+## Licence
+
+[MIT](./LICENSE) — © 2026 Maxime Poulin

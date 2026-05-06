@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Drop-in replacement for Hydro-Québec peak-events JSON, fed by Postmark inbound emails.",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "tsc",
